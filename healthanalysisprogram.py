@@ -40,7 +40,8 @@ def program():
 
                 else: 
                     print(f"\n--- Average Billing Amount for {disease.title()} by Admission Type ---")
-                    for admission_type, amount in filtered_df.items():
+                    billing_summary = filtered_df.groupby('Admission Type')['Billing Amount'].mean().sort_values(ascending=False)
+                    for admission_type, amount in billing_summary.items():
                         print(f"  {admission_type}: ${amount:,.2f}")
 
             case 4: 
